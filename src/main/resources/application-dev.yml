@@ -1,0 +1,41 @@
+spring:
+  # 开发环境数据库配置
+  datasource:
+    url: jdbc:mysql://localhost:3306/yolo_detection?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: ${DB_PASSWORD:password}
+  
+  jpa:
+    hibernate:
+      ddl-auto: update  # 开发环境使用update，自动更新表结构
+    show-sql: true
+  
+  # 开发环境文件存储
+  servlet:
+    multipart:
+      max-file-size: 10GB
+      max-request-size: 10GB
+
+# 开发环境日志配置
+logging:
+  level:
+    root: INFO
+    com.yolo.detection: DEBUG
+    org.springframework.web: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+
+# 开发环境存储路径（使用项目目录）
+storage:
+  local:
+    base-path: ./data
+
+# 开发环境Docker配置
+docker:
+  host: unix:///var/run/docker.sock
+
+# 开发环境任务配置
+task:
+  max-concurrent: 3
+  timeout: 1800
+

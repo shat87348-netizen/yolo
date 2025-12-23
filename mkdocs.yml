@@ -1,0 +1,96 @@
+site_name: YOLO目标检测系统文档
+site_description: YOLO目标检测任务管理系统完整文档
+site_author: YOLO Detection Team
+site_url: http://localhost:8000
+
+# 主题配置
+theme:
+  name: material
+  palette:
+    # 浅色主题
+    - scheme: default
+      primary: blue
+      accent: blue
+      toggle:
+        icon: material/brightness-7
+        name: 切换到深色模式
+    # 深色主题
+    - scheme: slate
+      primary: blue
+      accent: blue
+      toggle:
+        icon: material/brightness-4
+        name: 切换到浅色模式
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.highlight
+    - search.share
+    - content.code.copy
+    - content.code.annotate
+  language: zh
+
+# 插件配置
+plugins:
+  - search:
+      lang: zh
+  - git-revision-date-localized:
+      enable_creation_date: true
+      type: date
+      fallback_to_build_date: true
+
+# 导航结构
+nav:
+  - 首页: index.md
+  - 快速开始: QUICKSTART.md
+  - 架构设计:
+    - 系统架构: architecture.md
+    - 项目计划: project-plan.md
+    - 项目总结: project-summary.md
+  - 部署文档:
+    - 部署指南: deployment-guide.md
+    - 环境准备: phase0-setup-guide.md
+  - 使用文档:
+    - API使用指南: api-guide.md
+    - 用户操作手册: user-manual.md
+  - 开发文档:
+    - 开发指南: development-guide.md
+    - 项目结构: project-structure.md
+  - 阶段总结:
+    - 阶段0: phase0-summary.md
+    - 阶段1: phase1-summary.md
+    - 阶段2: phase2-summary.md
+    - 阶段3: phase3-summary.md
+    - 阶段4: phase4-summary.md
+    - 阶段5: phase5-summary.md
+    - 阶段6: phase6-summary.md
+    - 阶段7: phase7-summary.md
+    - 阶段8: phase8-summary.md
+    - 阶段9: phase9-summary.md
+
+# Markdown扩展
+markdown_extensions:
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - admonition
+  - pymdownx.details
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - tables
+  - attr_list
+  - md_in_html
+
+# 版权信息
+copyright: Copyright &copy; 2024 YOLO Detection Team
+

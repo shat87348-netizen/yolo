@@ -1,0 +1,117 @@
+spring:
+  application:
+    name: yolo-detection-system
+  
+  # 数据源配置
+  datasource:
+    url: jdbc:mysql://localhost:3306/yolo_detection?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: ${DB_PASSWORD:password}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+  
+  # JPA配置
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        format_sql: true
+        use_sql_comments: true
+        jdbc:
+          batch_size: 20
+        order_inserts: true
+        order_updates: true
+  
+  # 文件上传配置
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10GB
+      max-request-size: 10GB
+      file-size-threshold: 2KB
+
+# 文件存储配置
+storage:
+  type: local  # local 或 minio
+  local:
+    base-path: ${STORAGE_ROOT:./data}
+    data-path: ${storage.local.base-path}/data
+    model-path: ${storage.local.base-path}/models
+    config-path: ${storage.local.base-path}/configs
+    result-path: ${storage.local.base-path}/results
+    temp-path: ${storage.local.base-path}/temp
+  minio:
+    endpoint: http://localhost:9000
+    access-key: minioadmin
+    secret-key: minioadmin
+    bucket-name: yolo-detection
+
+# Docker配置
+docker:
+  host: unix:///var/run/docker.sock  # Linux/Mac: unix:///var/run/docker.sock, Windows: tcp://localhost:2375
+  network-mode: bridge
+  default-image: ultralytics/ultralytics:latest
+  connection-timeout: 30
+  read-timeout: 30
+
+# 任务配置
+task:
+  max-concurrent: 5  # 最大并发任务数
+  timeout: 3600  # 任务超时时间（秒）
+  cleanup-after-completion: true  # 完成后是否清理容器
+  thread-pool:
+    core-size: 5
+    max-size: 10
+    queue-capacity: 100
+
+# 服务器配置
+server:
+  port: 8080
+  servlet:
+    context-path: /
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+
+# 日志配置
+logging:
+  level:
+    root: INFO
+    com.yolo.detection: DEBUG
+    org.springframework.web: INFO
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: logs/yolo-detection.log
+    max-size: 10MB
+    max-history: 30
+
+# Swagger配置
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+    tags-sorter: alpha
+    operations-sorter: alpha
+  info:
+    title: YOLO目标检测系统API文档
+    description: YOLO目标检测任务管理系统RESTful API
+    version: 1.0.0
+    contact:
+      name: YOLO Detection Team
+      email: support@example.com
+
