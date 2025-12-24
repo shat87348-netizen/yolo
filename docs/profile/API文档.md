@@ -17,13 +17,13 @@
 
 ### 基础URL
 ```
-开发环境: http://localhost:8080
-生产环境: http://your-server-ip:8080
+开发环境: http://localhost:81
+生产环境: http://your-server-ip:81
 ```
 
 ### API文档
-- Swagger UI: http://localhost:8080/swagger-ui.html
-- OpenAPI JSON: http://localhost:8080/api-docs
+- Swagger UI: http://localhost:81/swagger-ui.html
+- OpenAPI JSON: http://localhost:81/api-docs
 
 ### 响应格式
 所有API响应都遵循统一格式：
@@ -53,7 +53,7 @@
 
 **请求**:
 ```bash
-curl -X POST http://localhost:8080/api/data/upload \
+curl -X POST http://localhost:81/api/data/upload \
   -F "file=@image.jpg" \
   -F "description=测试图片" \
   -F "uploader=admin"
@@ -90,7 +90,7 @@ curl -X POST http://localhost:8080/api/data/upload \
 
 **示例**:
 ```bash
-curl "http://localhost:8080/api/data?page=0&size=10&status=0"
+curl "http://localhost:81/api/data?page=0&size=10&status=0"
 ```
 
 ### 3. 获取图片详情
@@ -99,7 +99,7 @@ curl "http://localhost:8080/api/data?page=0&size=10&status=0"
 
 **示例**:
 ```bash
-curl http://localhost:8080/api/data/1
+curl http://localhost:81/api/data/1
 ```
 
 ### 4. 下载图片
@@ -108,7 +108,7 @@ curl http://localhost:8080/api/data/1
 
 **示例**:
 ```bash
-curl -O http://localhost:8080/api/data/1/download
+curl -O http://localhost:81/api/data/1/download
 ```
 
 ### 5. 更新图片信息
@@ -136,7 +136,7 @@ curl -O http://localhost:8080/api/data/1/download
 
 **请求**:
 ```bash
-curl -X POST http://localhost:8080/api/model/upload \
+curl -X POST http://localhost:81/api/model/upload \
   -F "file=@yolov8.pt" \
   -F "modelName=yolov8n" \
   -F "version=1.0" \
@@ -169,7 +169,7 @@ curl -X POST http://localhost:8080/api/model/upload \
 
 **请求**:
 ```bash
-curl -X POST http://localhost:8080/api/config \
+curl -X POST http://localhost:81/api/config \
   -F "configName=default_config" \
   -F "file=@config.yaml" \
   -F "description=默认配置"
@@ -179,7 +179,7 @@ curl -X POST http://localhost:8080/api/config \
 
 **请求**:
 ```bash
-curl -X POST http://localhost:8080/api/config \
+curl -X POST http://localhost:81/api/config \
   -F "configName=default_config" \
   -F "content=path: /data
 train: images/train
@@ -194,7 +194,7 @@ nc: 80" \
 
 **请求**:
 ```bash
-curl -X POST http://localhost:8080/api/config/validate \
+curl -X POST http://localhost:81/api/config/validate \
   -F "content=path: /data
 train: images/train"
 ```
@@ -221,7 +221,7 @@ train: images/train"
 
 **示例**:
 ```bash
-curl -X POST http://localhost:8080/api/task \
+curl -X POST http://localhost:81/api/task \
   -H "Content-Type: application/json" \
   -d '{
     "taskName": "测试任务",
@@ -238,7 +238,7 @@ curl -X POST http://localhost:8080/api/task \
 
 **示例**:
 ```bash
-curl -X POST http://localhost:8080/api/task/1/execute
+curl -X POST http://localhost:81/api/task/1/execute
 ```
 
 **注意**: 任务执行是异步的，需要轮询查询任务状态。
@@ -268,7 +268,7 @@ curl -X POST http://localhost:8080/api/task/1/execute
 
 **示例**:
 ```bash
-curl -O http://localhost:8080/api/task/1/result
+curl -O http://localhost:81/api/task/1/result
 ```
 
 ### 5. 获取任务日志
@@ -306,7 +306,7 @@ curl -O http://localhost:8080/api/task/1/result
 ```java
 // 使用RestTemplate
 RestTemplate restTemplate = new RestTemplate();
-String url = "http://localhost:8080/api/data/upload";
+String url = "http://localhost:81/api/data/upload";
 
 MultiValueMap<String, Object> body = new LinkedMultiValueMap<>();
 body.add("file", new FileSystemResource("image.jpg"));
@@ -327,14 +327,14 @@ ResponseEntity<ApiResponse> response = restTemplate.postForEntity(
 import requests
 
 # 上传图片
-url = "http://localhost:8080/api/data/upload"
+url = "http://localhost:81/api/data/upload"
 files = {'file': open('image.jpg', 'rb')}
 data = {'description': '测试图片', 'uploader': 'admin'}
 response = requests.post(url, files=files, data=data)
 print(response.json())
 
 # 创建任务
-url = "http://localhost:8080/api/task"
+url = "http://localhost:81/api/task"
 data = {
     "taskName": "测试任务",
     "dataIds": [1],
@@ -347,12 +347,12 @@ print(response.json())
 
 # 执行任务
 task_id = response.json()['data']['id']
-url = f"http://localhost:8080/api/task/{task_id}/execute"
+url = f"http://localhost:81/api/task/{task_id}/execute"
 response = requests.post(url)
 print(response.json())
 
 # 查询状态
-url = f"http://localhost:8080/api/task/{task_id}/status"
+url = f"http://localhost:81/api/task/{task_id}/status"
 while True:
     response = requests.get(url)
     status = response.json()['data']['status']
@@ -369,7 +369,7 @@ const formData = new FormData();
 formData.append('file', fileInput.files[0]);
 formData.append('description', '测试图片');
 
-fetch('http://localhost:8080/api/data/upload', {
+fetch('http://localhost:81/api/data/upload', {
     method: 'POST',
     body: formData
 })
@@ -385,7 +385,7 @@ const taskData = {
     creator: 'admin'
 };
 
-fetch('http://localhost:8080/api/task', {
+fetch('http://localhost:81/api/task', {
     method: 'POST',
     headers: {'Content-Type': 'application/json'},
     body: JSON.stringify(taskData)
@@ -394,7 +394,7 @@ fetch('http://localhost:8080/api/task', {
 .then(data => {
     const taskId = data.data.id;
     // 执行任务
-    return fetch(`http://localhost:8080/api/task/${taskId}/execute`, {
+    return fetch(`http://localhost:81/api/task/${taskId}/execute`, {
         method: 'POST'
     });
 })
@@ -408,14 +408,14 @@ fetch('http://localhost:8080/api/task', {
 
 ### 1. 上传图片
 ```bash
-curl -X POST http://localhost:8080/api/data/upload \
+curl -X POST http://localhost:81/api/data/upload \
   -F "file=@test.jpg" \
   -F "description=测试图片"
 ```
 
 ### 2. 上传模型
 ```bash
-curl -X POST http://localhost:8080/api/model/upload \
+curl -X POST http://localhost:81/api/model/upload \
   -F "file=@yolov8.pt" \
   -F "modelName=yolov8n" \
   -F "modelType=yolov8"
@@ -423,7 +423,7 @@ curl -X POST http://localhost:8080/api/model/upload \
 
 ### 3. 创建配置
 ```bash
-curl -X POST http://localhost:8080/api/config \
+curl -X POST http://localhost:81/api/config \
   -F "configName=default" \
   -F "content=path: /data
 train: images/train
@@ -433,7 +433,7 @@ nc: 80"
 
 ### 4. 创建任务
 ```bash
-curl -X POST http://localhost:8080/api/task \
+curl -X POST http://localhost:81/api/task \
   -H "Content-Type: application/json" \
   -d '{
     "taskName": "检测任务",
@@ -445,17 +445,17 @@ curl -X POST http://localhost:8080/api/task \
 
 ### 5. 执行任务
 ```bash
-curl -X POST http://localhost:8080/api/task/1/execute
+curl -X POST http://localhost:81/api/task/1/execute
 ```
 
 ### 6. 查询状态
 ```bash
-curl http://localhost:8080/api/task/1/status
+curl http://localhost:81/api/task/1/status
 ```
 
 ### 7. 获取结果
 ```bash
-curl -O http://localhost:8080/api/task/1/result
+curl -O http://localhost:81/api/task/1/result
 ```
 
 ---
