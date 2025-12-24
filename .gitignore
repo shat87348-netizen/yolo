@@ -30,6 +30,17 @@ application-prod.yml
 data/
 !data/.gitkeep
 
+# Offline resources (keep structure, ignore large files)
+offline/maven-repository/
+offline/docker-images/*.tar
+offline/project-source/*.zip
+offline/software/**/*.msi
+offline/software/**/*.exe
+offline/software/**/*.zip
+!offline/README.md
+!offline/DOWNLOAD_GUIDE.md
+!offline/scripts/
+
 # MkDocs
 site/
 .mkdocs_cache/

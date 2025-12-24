@@ -49,26 +49,31 @@ nav:
     - 系统架构: architecture.md
     - 项目计划: project-plan.md
     - 项目总结: project-summary.md
+    - 项目结构: project-structure.md
   - 部署文档:
     - 部署指南: deployment-guide.md
     - 环境准备: phase0-setup-guide.md
+    - Windows内网开发: windows-intranet-development.md
+    - 内网环境检查清单: intranet-setup-checklist.md
   - 使用文档:
     - API使用指南: api-guide.md
     - 用户操作手册: user-manual.md
+    - Navicat连接指南: navicat-connection-guide.md
   - 开发文档:
     - 开发指南: development-guide.md
-    - 项目结构: project-structure.md
+    - 文档管理说明: README.md
   - 阶段总结:
-    - 阶段0: phase0-summary.md
-    - 阶段1: phase1-summary.md
-    - 阶段2: phase2-summary.md
-    - 阶段3: phase3-summary.md
-    - 阶段4: phase4-summary.md
-    - 阶段5: phase5-summary.md
-    - 阶段6: phase6-summary.md
-    - 阶段7: phase7-summary.md
-    - 阶段8: phase8-summary.md
-    - 阶段9: phase9-summary.md
+    - 阶段0检查清单: phase0-checklist.md
+    - 阶段0总结: phase0-summary.md
+    - 阶段1总结: phase1-summary.md
+    - 阶段2总结: phase2-summary.md
+    - 阶段3总结: phase3-summary.md
+    - 阶段4总结: phase4-summary.md
+    - 阶段5总结: phase5-summary.md
+    - 阶段6总结: phase6-summary.md
+    - 阶段7总结: phase7-summary.md
+    - 阶段8总结: phase8-summary.md
+    - 阶段9总结: phase9-summary.md
 
 # Markdown扩展
 markdown_extensions:
